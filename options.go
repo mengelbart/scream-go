@@ -239,7 +239,7 @@ type streamConfig struct {
 func defaultStreamConfig() *streamConfig {
 	return &streamConfig{
 		maxRTPQueueDelay:        C.ScreamTxDefaultMaxRtpQueueDelay(),
-		adaptiveTargetRateScale: C.bool(true),
+		adaptiveTargetRateScale: C.bool(false),
 		hysteresis:              C.float(0.0),
 		frameSizeOverhead:       C.bool(true),
 	}
