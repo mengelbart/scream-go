@@ -236,6 +236,14 @@ func (t *Tx) AddTransmitted(ts time.Time, ssrc uint32, size int, seqNr uint16, i
 	return float64(C.ScreamTxAddTransmitted(t.screamTx, C.uint32_t(toNTP32(ts)), C.uint32_t(ssrc), C.int(size), C.uint16_t(seqNr), C.bool(isMark)))
 }
 
+// AddTransmittedWithDelay adds a packet to list of transmitted packets. Should be called when an
+// RTP packet was transmitted. AddTransmittedWithDelay returns the time until IsOkToTransmit can be
+// called again. It exposes the optional rtpQueueDelay and timeStamp parameters.
+func (t *Tx) AddTransmittedWithDelay(ts time.Time, ssrc uint32, size int, seqNr uint16, isMark bool, rtpQueueDelay float64, timeStamp uint32) float64 {
+	t.check()
+	return float64(C.ScreamTxAddTransmittedWithDelay(t.screamTx, C.uint32_t(toNTP32(ts)), C.uint32_t(ssrc), C.int(size), C.uint16_t(seqNr), C.bool(isMark), C.float(rtpQueueDelay), C.uint32_t(timeStamp)))
+}
+
 // IncomingStandardizedFeedback parses an incoming standardized feedback according to
 // https://tools.ietf.org/wg/avtcore/draft-ietf-avtcore-cc-feedback-message/
 // Current implementation implements -02 version and assumes that SR/RR or other

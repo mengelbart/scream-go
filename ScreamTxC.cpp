@@ -98,6 +98,17 @@ float ScreamTxAddTransmitted(ScreamTxWrapper* s,
   return s->scream->addTransmitted(time_ntp, ssrc, size, seqNr, isMark);
 }
 
+float ScreamTxAddTransmittedWithDelay(ScreamTxWrapper* s,
+                                      uint32_t time_ntp,
+                                      uint32_t ssrc,
+                                      int size,
+                                      uint16_t seqNr,
+                                      bool isMark,
+                                      float rtpQueueDelay,
+                                      uint32_t timeStamp) {
+  return s->scream->addTransmitted(time_ntp, ssrc, size, seqNr, isMark, rtpQueueDelay, timeStamp);
+}
+
 void ScreamTxIncomingStdFeedbackBuf(ScreamTxWrapper* s,
                                     uint32_t time_ntp,
                                     unsigned char* buf,
